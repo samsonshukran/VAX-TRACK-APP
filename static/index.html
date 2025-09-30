@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfiaHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="pictures">
+     
+     <img class="profile-pic" src="media/logo.png" alt="profile logo">
+</div>
+    <div class="logo">
+      <H1>💉VAX Track </H1>
+    
+    </div>
+
+    <div class="nav">
+      <a class="tabs" href="index.html">Home</a>
+      <a class="tabs" href="index.html">About</a>
+      <a class="tabs" href="index.html">Vaccines</a>
+      <a class="tabs" href="index.html">Reminder</a>
+      <a class="tabs" href="index.html">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="child-vaccines"><h2>Children Vaccines</h2>
+
+      <button id="btn-child-vaccines"  class="btn">Types of Vaccines</button>
+
+      <section id="child-vaccines-section" class="card" style="display:none; margin-top: 20px;">
+  <h2><i class="fas fa-syringe"></i> Child Vaccines (Kenya)</h2>
+  <ul id="child-vaccines-list"></ul>
+</section>
+
+
+
+
+
+
+
+
+
+      <button id="btn-vaccines-stock" class="btn">Vaccines Available</button>
+
+
+      <section id="vaccines-stock-section" class="card" style="display:none; margin-top:20px;">
+  <h2><i class="fas fa-syringe"></i> Vaccines in Stock</h2>
+  <ul id="vaccines-stock-list"></ul>
+</section>
+
+
+
+
+
+
+
+      <button id="btn-vaccines-missing" class="btn">Vaccines Missing</button>
+
+      <section id="vaccines-missing-section" class="card" style="display:none; margin-top:20px;">
+  <h2><i class="fas fa-exclamation-triangle" style="color:#d9534f;"></i> Vaccines Missing</h2>
+  <ul id="vaccines-missing-list"></ul>
+</section>
+
+
+
+      <div <button id="btn-add-child" class="add">Add Child +</button></div>
+
+ 
+
+<section id="add-child-section" class="card" style="display:none; margin-top:20px;">
+  <h2><i class="fas fa-user-plus"></i> Add Child Profile</h2>
+  <form id="add-child-form">
+    <label for="child-name">Child Name:</label>
+    <input type="text" id="child-name" name="child_name" required><br><br>
+     
+    <label for="mother">Mother's Name</label>
+    <input type="text" id="mother" name="mother" required><br><br>
+
+     <label for="father">Father's Name</label>
+    <input type="text" id="father" name="father" required><br><br>
+
+
+    <label for="dob">Date of Birth:</label>
+    <input type="date" id="dob" name="dob" required><br><br>
+
+    <label for="gender">Gender:</label>
+    <select id="gender" name="gender" required>
+      <option value="">--Select--</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select><br><br>
+
+     <label for="mobile">Tel. NO</label>
+    <input type="number" id="mobile" name="mobile" required><br><br>
+
+     <label for="residence">Residence</label>
+    <input type="text" id="residence" name="residence" required><br><br>
+
+    
+    
+
+
+    <button type="submit" class="btn">Save Child</button>
+  </form>
+
+  <p id="child-message" style="margin-top:10px; color:green;"></p>
+</section>
+
+
+
+
+
+
+
+
+
+      
+      <div class="overview">
+        <div  class="upcoming">
+        <h2>✅ Upcoming (future dates)</h2>
+        <p>These childrens are going to recieve thier next dose</p>
+         <ul id="upcoming-list"></ul>
+        </div>
+
+        <div  class="current">
+        <h2>⚠️ Due Today (current date)</h2>
+        <p>These childrens are recieving their vaccinnes Today</p>
+        <ul id="due-today-list"></ul>
+        </div>
+
+        <div class="missed">
+        <h2>❌ Overdue (missed dates)</h2>
+        <p>These children haven't recieved Vaccines yet their TCA has passed</p>
+         <ul id="overdue-list"></ul>
+        </div>
+        </div>
+        </div>
+
+
+
+
+        <!-- Special Vaccines Section -->
+<div class="special-vaccines card">
+  <h2>💉 Special Vaccines (Community Access)</h2>
+
+  <!-- Outbreak -->
+  <div class="outbreak section">
+    <h3>🌍 Outbreak / Emergency Vaccines</h3>
+    <p>Used during epidemics or health emergencies</p>
+    <button class="view-vaccines" onclick="showVaccines('outbreak')">View Available Vaccines</button>
+    <button class="add" onclick="openForm('outbreak')">+ Add Member</button>
+    <ul id="outbreak-vaccines" class="vaccine-list"></ul>
+  </div>
+
+  <!-- Travel -->
+  <div class="travel section">
+    <h3>✈️ International Travel Vaccines</h3>
+    <p>Required for travelers by International Health Regulations (IHR)</p>
+    <button class="view-vaccines" onclick="showVaccines('travel')">View Available Vaccines</button>
+    <button class="add" onclick="openForm('travel')">+ Add Member</button>
+    <ul id="travel-vaccines" class="vaccine-list"></ul>
+  </div>
+
+  <!-- Risk Groups -->
+  <div class="special section">
+    <h3>⚠️ Special Risk Group Vaccines</h3>
+    <p>Given for occupational or medical risks</p>
+    <button class="view-vaccines" onclick="showVaccines('risk')">View Available Vaccines</button>
+    <button class="add" onclick="openForm('risk')">+ Add Member</button>
+    <ul id="risk-vaccines" class="vaccine-list"></ul>
+  </div>
+</div>
+
+<!-- Modal Form -->
+<div id="memberForm" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeForm()">&times;</span>
+    <h3>Add Member</h3>
+    <form id="addMemberForm">
+      <input type="hidden" id="vaccineType" name="vaccineType">
+      
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" name="age" required>
+
+      <label for="id">National ID / Passport:</label>
+      <input type="text" id="idNumber" name="idNumber" required>
+
+      <label for="vaccine">Vaccine Needed:</label>
+      <input type="text" id="vaccine" name="vaccine" placeholder="Enter vaccine name" required>
+
+      <label for="date">Preferred Date:</label>
+      <input type="date" id="date" name="date" required>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+        
+
+    </div>
+  </main>
+  
+
+
+  <script src="script.js"></script>
+</body>
+</html>
